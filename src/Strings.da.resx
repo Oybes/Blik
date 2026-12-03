@@ -78,7 +78,7 @@
   <data name="RecentAccessible" xml:space="preserve"><value>Seneste fil: {0}</value></data>
   <data name="StopBeforeShortcuts" xml:space="preserve"><value>Afslut den aktive optagelse, før du ændrer genveje.</value></data>
   <data name="DuplicateShortcut" xml:space="preserve"><value>{0} er valgt til flere handlinger.</value></data>
-  <data name="ShortcutRegistration" xml:space="preserve"><value>{0} kunne ikke registreres. Vælg en anden genvej.</value></data>
+  <data name="ShortcutRegistration" xml:space="preserve"><value>{0} kunne ikke registreres. Frigør den i Windows eller den anden app, eller vælg en anden genvej.</value></data>
   <data name="ShortcutsSaveFailed" xml:space="preserve"><value>Genvejene kunne ikke gemmes. Kontrollér adgangen til Bliks indstillinger.</value></data>
   <data name="ShortcutsSaved" xml:space="preserve"><value>Dine genveje er gemt.</value></data>
   <data name="ShortcutsBusy" xml:space="preserve"><value>Nogle genveje er optaget</value></data>
@@ -141,4 +141,12 @@
   <data name="InitialSlice" xml:space="preserve"><value>1 udsnit  ·  0 px</value></data>
   <data name="RecordingFile" xml:space="preserve"><value>Optagelse</value></data>
   <data name="DialogFile" xml:space="preserve"><value>Dialog</value></data>
+  <data name="PrintScreenForArea" xml:space="preserve"><value>Brug Print Screen til områdescreenshot</value></data>
+  <data name="PrintScreenWindowsHint" xml:space="preserve"><value>Windows-indstillinger → Tilgængelighed → Tastatur&#10;Slå brug af Print Screen til skærmklip fra.</value></data>
+  <data name="KeepShortcuts" xml:space="preserve"><value>Behold genveje</value></data>
+  <data name="TakeShortcut" xml:space="preserve"><value>Overtag genvej</value></data>
+  <data name="ShortcutTakenBy" xml:space="preserve"><value>{0} bruges af »{1}«. Hvis du overtager den, bytter de to handlinger genvej.</value></data>
+  <data name="ShortcutsSwapped" xml:space="preserve"><value>Genvejene er byttet om. Vælg Gem genveje for at bruge dem.</value></data>
+  <data name="OpenKeyboardSettings" xml:space="preserve"><value>Åbn tastaturindstillinger</value></data>
+  <data name="OpenKeyboardSettingsFailed" xml:space="preserve"><value>Kunne ikke åbne Indstillinger.&#10;Gå til Windows-indstillinger → Tilgængelighed → Tastatur.</value></data>
 </root>

@@ -78,7 +78,7 @@
   <data name="RecentAccessible" xml:space="preserve"><value>Latest file: {0}</value></data>
   <data name="StopBeforeShortcuts" xml:space="preserve"><value>Finish the active capture before changing shortcuts.</value></data>
   <data name="DuplicateShortcut" xml:space="preserve"><value>{0} is assigned to more than one action.</value></data>
-  <data name="ShortcutRegistration" xml:space="preserve"><value>Could not register {0}. Choose a different shortcut.</value></data>
+  <data name="ShortcutRegistration" xml:space="preserve"><value>{0} could not be registered. Free it in Windows or the other app, or choose another shortcut.</value></data>
   <data name="ShortcutsSaveFailed" xml:space="preserve"><value>Could not save your shortcuts. Check access to Blik’s settings.</value></data>
   <data name="ShortcutsSaved" xml:space="preserve"><value>Your shortcuts were saved.</value></data>
   <data name="ShortcutsBusy" xml:space="preserve"><value>Some shortcuts are unavailable</value></data>
@@ -141,4 +141,12 @@
   <data name="InitialSlice" xml:space="preserve"><value>1 capture  ·  0 px</value></data>
   <data name="RecordingFile" xml:space="preserve"><value>Recording</value></data>
   <data name="DialogFile" xml:space="preserve"><value>Conversation</value></data>
+  <data name="PrintScreenForArea" xml:space="preserve"><value>Use Print Screen for area capture</value></data>
+  <data name="PrintScreenWindowsHint" xml:space="preserve"><value>Windows Settings → Accessibility → Keyboard&#10;Turn off “Use Print Screen to open screen snipping”.</value></data>
+  <data name="KeepShortcuts" xml:space="preserve"><value>Keep shortcuts</value></data>
+  <data name="TakeShortcut" xml:space="preserve"><value>Take over shortcut</value></data>
+  <data name="ShortcutTakenBy" xml:space="preserve"><value>{0} is assigned to “{1}”. Taking over will swap the two shortcuts.</value></data>
+  <data name="ShortcutsSwapped" xml:space="preserve"><value>Shortcuts swapped. Select Save shortcuts to apply.</value></data>
+  <data name="OpenKeyboardSettings" xml:space="preserve"><value>Keyboard settings</value></data>
+  <data name="OpenKeyboardSettingsFailed" xml:space="preserve"><value>Could not open Settings.&#10;Go to Windows Settings → Accessibility → Keyboard.</value></data>
 </root>

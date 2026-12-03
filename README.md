@@ -15,6 +15,8 @@ Use **Shortcuts…** to customize the global shortcuts. Click a field and press 
 | Ctrl+Shift+F5 | Add another capture after scrolling |
 | Ctrl+Shift+F6 | Save the scrolling screenshot |
 
+To use **Print Screen** for area capture, select it in **Shortcuts…** and save. If Print Screen opens Windows screen snipping, turn off that behavior under **Windows Settings → Accessibility → Keyboard**. Windows keeps **Win+Shift+S** for its own screen snipping.
+
 ## Scrolling screenshots
 
 Select the part of the window that scrolls. Leave fixed headers, scrollbars and input fields outside the selection where possible. Move about half a viewport at a time and use **Add capture** after each move. Keep some overlap and scroll in only one direction between captures.

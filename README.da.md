@@ -15,6 +15,8 @@ Vælg **Genveje…** øverst i Blik, klik i et felt, og tryk din nye kombination
 | Ctrl+Shift+F5 | Tilføj næste udsnit efter at have rullet |
 | Ctrl+Shift+F6 | Gem det lange screenshot |
 
+For at bruge **Print Screen** til et områdescreenshot skal du vælge den under **Genveje…** og gemme. Hvis Print Screen åbner Windows' skærmklip, kan du slå den funktion fra under **Windows-indstillinger → Tilgængelighed → Tastatur**. **Win+Shift+S** åbner fortsat Windows' skærmklip.
+
 ## Lang sagsdialog
 
 Markér den del, som ruller. Hold faste overskrifter, scrollbar og skrivefelt uden for markeringen. Rul omtrent en halv rude ned eller til siden, og brug Tilføj udsnit (som standard Ctrl+Shift+F5). Hold overlap, og rul kun vandret eller lodret mellem to udsnit. Til en bred tabel kan du gå rækkevis: rul til højre, rul ned, og rul så tilbage mod venstre. Dæk hele det rektangel, du vil gemme. Når du er færdig, brug Gem langt screenshot (som standard Ctrl+Shift+F6). Blik samler teksten og billederne i én PNG. Med automatisk kopiering slået til kan du indsætte billedet med Ctrl+V i et program, der understøtter indsætning af billeder.

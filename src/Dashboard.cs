@@ -1032,7 +1032,9 @@ internal sealed class Dashboard : Form
                 if (failure != null)
                 {
                     UnregisterShortcuts();
-                    return T("ShortcutRegistration", failure);
+                    return failure == ShortcutSettings.Describe(Keys.PrintScreen)
+                        ? T("PrintScreenWindowsHint")
+                        : T("ShortcutRegistration", failure);
                 }
 
                 try { ShortcutSettings.Save(values); }
