@@ -47,12 +47,12 @@ internal static class EncoderSetup
                     if (entry == null)
                     {
                         if (file == "README.txt") continue;
-                        throw new InvalidDataException("FFmpeg-arkivet mangler de forventede filer.");
+                        throw new InvalidDataException(T("EncoderArchiveMissing"));
                     }
                     entry.ExtractToFile(Path.Combine(payload, file));
                 }
                 if (!Directory.Exists(Install)) Directory.Move(payload, Install);
-                return Find() ?? throw new IOException("FFmpeg kunne ikke installeres.");
+                return Find() ?? throw new IOException(T("EncoderInstallFailed"));
             });
         }
         finally
@@ -66,12 +66,12 @@ internal static class EncoderSetup
 internal sealed class EncoderSetupDialog : BlikDialog
 {
     public EncoderSetupDialog()
-        : base("Klargør videooptagelse", "Hent FFmpeg fra GyanD på GitHub (ca. 101 MiB)?",
+        : base(T("SetupVideo"), T("DownloadFfmpegPrompt"),
             new Size(600, 148))
     {
-        var cancel = AddButton("Senere", new Rectangle(277, 94, 135, 36), result: DialogResult.Cancel);
+        var cancel = AddButton(T("Later"), new Rectangle(277, 94, 135, 36), result: DialogResult.Cancel);
         CancelButton = cancel;
-        AddButton("Hent FFmpeg", new Rectangle(424, 94, 152, 36),
+        AddButton(T("DownloadFfmpeg"), new Rectangle(424, 94, 152, 36),
             BlikButtonVariant.Primary, DialogResult.OK);
         Shown += (_, _) => cancel.Focus();
     }

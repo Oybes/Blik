@@ -9,8 +9,8 @@ internal static class ShortcutSettings
 
     public static readonly string[] Actions =
     [
-        "Screenshot af område", "Screenshot af skærm", "Start / stop skærmoptagelse",
-        "Start langt screenshot", "Tilføj udsnit", "Gem langt screenshot"
+        T("RegionScreenshot"), T("ScreenScreenshot"), T("ToggleRecordingShortcut"),
+        T("StartLongShortcut"), T("AddSlice"), T("SaveLong")
     ];
 
     public static Keys[] Defaults() => Enumerable.Range(0, Actions.Length)
@@ -62,7 +62,7 @@ internal static class ShortcutSettings
         string name = key switch
         {
             >= Keys.D0 and <= Keys.D9 => ((int)key - (int)Keys.D0).ToString(),
-            Keys.Space => "Mellemrum", Keys.Left => "←", Keys.Right => "→",
+            Keys.Space => T("SpaceKey"), Keys.Left => "←", Keys.Right => "→",
             Keys.Up => "↑", Keys.Down => "↓", _ => key.ToString()
         };
         return ((chord & Keys.Control) != 0 ? "Ctrl+" : "") +
@@ -74,7 +74,7 @@ internal static class ShortcutSettings
 internal sealed class ShortcutDialog : BlikDialog
 {
     public ShortcutDialog(Keys[] current, Func<Keys[], string?> apply)
-        : base("Genveje", "Vælg et felt, og tryk din nye genvej med Ctrl eller Alt.", new Size(600, 440))
+        : base(T("Shortcuts"), T("ShortcutPrompt"), new Size(600, 440))
     {
         var notice = AddLabel("", new Rectangle(24, 348, 552, 36));
         notice.ForeColor = Theme.Amber;
@@ -90,7 +90,7 @@ internal sealed class ShortcutDialog : BlikDialog
             return field;
         }).ToArray();
 
-        var reset = AddButton("Gendan standarder", new Rectangle(24, 386, 205, 36), BlikButtonVariant.Ghost);
+        var reset = AddButton(T("ResetDefaults"), new Rectangle(24, 386, 205, 36), BlikButtonVariant.Ghost);
         reset.Click += (_, _) =>
         {
             var defaults = ShortcutSettings.Defaults();
@@ -98,8 +98,8 @@ internal sealed class ShortcutDialog : BlikDialog
             notice.Text = "";
         };
 
-        CancelButton = AddButton("Annuller", new Rectangle(277, 386, 130, 36), result: DialogResult.Cancel);
-        var save = AddButton("Gem genveje", new Rectangle(419, 386, 157, 36), BlikButtonVariant.Primary);
+        CancelButton = AddButton(T("Cancel"), new Rectangle(277, 386, 130, 36), result: DialogResult.Cancel);
+        var save = AddButton(T("SaveShortcuts"), new Rectangle(419, 386, 157, 36), BlikButtonVariant.Primary);
         AcceptButton = save;
         save.Click += (_, _) =>
         {
@@ -126,7 +126,7 @@ internal sealed class ShortcutDialog : BlikDialog
         {
             Chord = chord;
             Text = ShortcutSettings.Describe(chord);
-            AccessibleDescription = $"Aktuel genvej: {Text}. Tryk en tast kombineret med Ctrl eller Alt.";
+            AccessibleDescription = T("CurrentShortcut", Text);
             Invalidate();
         }
 
@@ -140,7 +140,7 @@ internal sealed class ShortcutDialog : BlikDialog
             }
             if ((keyData & (Keys.Control | Keys.Alt)) != 0 && (keyData & Keys.KeyCode) != Keys.Tab)
             {
-                feedback("Vælg Ctrl eller Alt sammen med fx et bogstav, tal eller en F-tast.");
+                feedback(T("ShortcutHelp"));
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);

@@ -18,7 +18,7 @@ internal sealed record AudioInput(string Name, string Identifier)
         foreach (var argument in new[] { "-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy" })
             start.ArgumentList.Add(argument);
 
-        using var process = Process.Start(start) ?? throw new InvalidOperationException("FFmpeg kunne ikke startes.");
+        using var process = Process.Start(start) ?? throw new InvalidOperationException(T("FfmpegStartFailed"));
         var log = process.StandardError.ReadToEndAsync();
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
         try { await process.WaitForExitAsync(timeout.Token); }
@@ -26,7 +26,7 @@ internal sealed record AudioInput(string Name, string Identifier)
         {
             if (!process.HasExited) process.Kill();
             await process.WaitForExitAsync();
-            throw new InvalidOperationException("Windows svarede ikke, da Blik søgte efter lydenheder.");
+            throw new InvalidOperationException(T("AudioTimeout"));
         }
 
         return Parse(await log);

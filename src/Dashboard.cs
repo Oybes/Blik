@@ -44,6 +44,9 @@ internal sealed class Dashboard : Form
     private Process? recording;
     private bool stopping;
     private bool busy;
+    private bool inBackground;
+    private bool minimizesToTray = WindowsSettings.MinimizesToTray;
+    private bool exitAfterRecording;
     private ScrollCapture? scroll;
     private CaptureFeedback? captureFeedback;
     private CaptureOutline? captureOutline;
@@ -74,31 +77,32 @@ internal sealed class Dashboard : Form
 
         // Header
         AddLabel("BLIK", 70, 22, 76, 32, 15f, Theme.Ink, true);
-        AddLabel("Skærmfangst & optagelse", 162, 24, 280, 28, 9.5f, Theme.InkSubtle);
-        folderButton = AddButton("Åbn mappe", 776, 21, 136, 34, () =>
+        AddLabel(T("Header", AppUpdates.Current.ToString(3)),
+            162, 24, 306, 28, 9.5f, Theme.InkSubtle);
+        folderButton = AddButton(T("OpenFolder"), 776, 21, 136, 34, () =>
         {
             Directory.CreateDirectory(folder);
             Open(folder);
             return Task.CompletedTask;
         }, BlikButtonVariant.Ghost, GlyphKind.Folder, outerBg: Theme.Canvas);
 
-        var updateButton = AddButton("Opdateringer", 478, 21, 142, 34, CheckUpdates,
+        var updateButton = AddButton(T("Updates"), 478, 21, 142, 34, CheckUpdates,
             BlikButtonVariant.Ghost, outerBg: Theme.Canvas);
-        var shortcutsButton = AddButton("Genveje…", 630, 21, 136, 34, EditShortcuts,
+        var shortcutsButton = AddButton(T("ShortcutsButton"), 630, 21, 136, 34, EditShortcuts,
             BlikButtonVariant.Ghost, outerBg: Theme.Canvas);
 
         // Hero Card
-        AddLabel("Fang det, du ser.", 52, 92, 515, 44, 23f, Theme.Ink, true, Theme.Surface);
-        AddLabel("Screenshots, optagelser og lange dialoger", 54, 140, 510, 24, 10f, Theme.InkSecondary, false, Theme.Surface);
+        AddLabel(T("HeroTitle"), 52, 92, 515, 44, 23f, Theme.Ink, true, Theme.Surface);
+        AddLabel(T("HeroSubtitle"), 54, 140, 510, 24, 10f, Theme.InkSecondary, false, Theme.Surface);
 
         // Left Column: Capture Actions
-        AddLabel("Optag", 28, 208, 210, 24, 11.5f, Theme.Ink, true);
-        shortcutHint = AddLabel("Globale genveje aktive", 280, 209, 280, 22, 8.5f, Theme.InkSubtle,
+        AddLabel(T("CaptureHeading"), 28, 208, 210, 24, 11.5f, Theme.Ink, true);
+        shortcutHint = AddLabel(T("ShortcutsActive"), 280, 209, 280, 22, 8.5f, Theme.InkSubtle,
             align: ContentAlignment.MiddleRight);
 
         regionShotButton = AddActionCard(
-            "Screenshot af område",
-            "Markér et udsnit og gem som PNG",
+            T("RegionScreenshot"),
+            T("RegionSubtitle"),
             ShortcutText(1),
             GlyphKind.Crop,
             28, 240, 532, 62,
@@ -106,90 +110,93 @@ internal sealed class Dashboard : Form
             isPrimary: true);
 
         screenShotButton = AddActionCard(
-            "Screenshot af skærm",
-            "Gem valgt skærm eller skærmen under musen",
+            T("ScreenScreenshot"),
+            T("ScreenSubtitle"),
             ShortcutText(2),
             GlyphKind.Monitor,
             28, 312, 532, 58,
             () => Screenshot(false));
 
         videoButton = AddActionCard(
-            "Start skærmoptagelse",
-            "Optag område eller skærm som MP4",
+            T("StartRecording"),
+            T("RecordingSubtitle"),
             ShortcutText(3),
             GlyphKind.Video,
             28, 380, 532, 58,
             ToggleRecord);
 
         longShotButton = AddActionCard(
-            "Langt screenshot",
-            "Saml lange sagsdialoger i ét billede",
+            T("LongScreenshot"),
+            T("LongSubtitle"),
             ShortcutText(4),
             GlyphKind.LongShot,
             28, 448, 532, 58,
             StartLong);
 
         // Right Column: Settings Card
-        AddLabel("Indstillinger", 600, 224, 172, 26, 11.5f, Theme.Ink, true, Theme.Surface);
-        audioButton = AddButton("Lyd: Fra", 773, 221, 119, 32, EditAudio,
+        AddLabel(T("Settings"), 600, 224, 115, 26, 11.5f, Theme.Ink, true, Theme.Surface);
+        var windowsButton = AddButton("App", 721, 221, 85, 32, EditWindows,
+            BlikButtonVariant.Ghost, outerBg: Theme.Surface);
+        windowsButton.AccessibleName = T("AppSettings");
+        audioButton = AddButton(T("AudioOff"), 814, 221, 78, 32, EditAudio,
             BlikButtonVariant.Secondary, outerBg: Theme.Surface);
-        AddLabel("Optageområde", 600, 270, 292, 20, 9f, Theme.InkSecondary, true, Theme.Surface);
-        display = AddCombo(600, 293, 292, "Optageområde");
-        display.Items.Add("Markér område");
+        AddLabel(T("CaptureArea"), 600, 270, 292, 20, 9f, Theme.InkSecondary, true, Theme.Surface);
+        display = AddCombo(600, 293, 292, T("CaptureArea"));
+        display.Items.Add(T("SelectArea"));
         var screens = Screen.AllScreens;
         for (int i = 0; i < screens.Length; i++)
-            display.Items.Add($"Skærm {i + 1}  ·  {screens[i].Bounds.Width} × {screens[i].Bounds.Height}" +
-                (screens[i].Primary ? "  ·  Primær" : ""));
-        display.Items.Add("Alle skærme");
+            display.Items.Add(T("ScreenNumber", i + 1, screens[i].Bounds.Width, screens[i].Bounds.Height) +
+                (screens[i].Primary ? T("Primary") : ""));
+        display.Items.Add(T("AllScreens"));
         display.SelectedIndex = 0;
 
-        AddLabel("Billedfrekvens", 600, 341, 292, 20, 9f, Theme.InkSecondary, true, Theme.Surface);
-        fps = AddCombo(600, 364, 292, "Billedfrekvens");
+        AddLabel(T("FrameRate"), 600, 341, 292, 20, 9f, Theme.InkSecondary, true, Theme.Surface);
+        fps = AddCombo(600, 364, 292, T("FrameRate"));
         fps.Items.AddRange(["15 fps", "30 fps", "60 fps"]);
         fps.SelectedIndex = 1;
 
-        cursor = AddToggle("Vis musemarkør i video", 594, 422, 304, 34, true);
-        autoCopy = AddToggle("Kopiér PNG automatisk", 594, 460, 304, 34, true);
+        cursor = AddToggle(T("ShowCursor"), 594, 422, 304, 34, true);
+        autoCopy = AddToggle(T("CopyPng"), 594, 460, 304, 34, true);
 
         // Bottom Contextual Dock: Long Screenshot Session
-        longHeading = AddLabel("LANGT SCREENSHOT AKTIVT", 48, 536, 272, 16, 7.75f, Theme.Mint, true, LongDockBg);
-        longMeta = AddLabel("1 udsnit  ·  0 px", 48, 554, 272, 26, 10f, Theme.Ink, true, LongDockBg);
+        longHeading = AddLabel(T("LongActive"), 48, 536, 272, 16, 7.75f, Theme.Mint, true, LongDockBg);
+        longMeta = AddLabel(T("InitialSlice"), 48, 554, 272, 26, 10f, Theme.Ink, true, LongDockBg);
         longMeta.AutoEllipsis = true;
 
-        nextButton = AddButton("Tilføj udsnit", 332, 540, 248, 36, NextLong,
+        nextButton = AddButton(T("AddSlice"), 332, 540, 248, 36, NextLong,
             BlikButtonVariant.Primary, GlyphKind.Plus, ShortcutText(5), LongDockBg);
-        saveLong = AddButton("Gem", 590, 540, 186, 36, FinishLong,
+        saveLong = AddButton(T("Save"), 590, 540, 186, 36, FinishLong,
             BlikButtonVariant.Secondary, GlyphKind.Check, ShortcutText(6), LongDockBg);
-        cancelLong = AddButton("Annuller", 786, 540, 108, 36, () =>
+        cancelLong = AddButton(T("Cancel"), 786, 540, 108, 36, () =>
         {
             EndLong();
-            Say("Langt screenshot annulleret.", StatusTone.Idle);
+            Say(T("LongCancelled"), StatusTone.Idle);
             return Task.CompletedTask;
         }, BlikButtonVariant.DangerGhost, GlyphKind.Close, outerBg: LongDockBg);
 
         // Bottom Contextual Dock: Recent File
-        recentHeading = AddLabel("SENESTE FIL", 96, 536, 490, 16, 7.75f, Theme.InkSubtle, true, Theme.Surface);
-        recent = AddLabel("Ingen optagelser endnu", 96, 554, 496, 26, 10f, Theme.InkSecondary, true, Theme.Surface);
+        recentHeading = AddLabel(T("RecentFile"), 96, 536, 490, 16, 7.75f, Theme.InkSubtle, true, Theme.Surface);
+        recent = AddLabel(T("NoRecordings"), 96, 554, 496, 26, 10f, Theme.InkSecondary, true, Theme.Surface);
         recent.AutoEllipsis = true;
 
-        openLatest = AddButton("Åbn fil", 610, 540, 126, 36, () =>
+        openLatest = AddButton(T("OpenFile"), 610, 540, 126, 36, () =>
         {
             if (latest != null) Open(latest);
             return Task.CompletedTask;
         }, BlikButtonVariant.Secondary, GlyphKind.OpenExternal, outerBg: Theme.Surface);
 
-        copyLatest = AddButton("Kopiér billede", 746, 540, 148, 36, async () =>
+        copyLatest = AddButton(T("CopyImage"), 746, 540, 148, 36, async () =>
         {
             if (latestImage == null) return;
             using var png = new Bitmap(latestImage);
             await CopyImage(png);
-            Say("Billedet er kopieret.", StatusTone.Success);
+            Say(T("ImageCopied"), StatusTone.Success);
         }, BlikButtonVariant.Secondary, GlyphKind.Copy, outerBg: Theme.Surface);
 
         // Status Bar
-        status = AddLabel("Klar", 64, 613, 696, 28, 9.25f, Theme.InkSecondary, false, Theme.InputBg);
+        status = AddLabel(T("Ready"), 64, 613, 696, 28, 9.25f, Theme.InkSecondary, false, Theme.InputBg);
         status.AutoEllipsis = true;
-        AddLabel(@"Dokumenter\Blik", 766, 613, 130, 28, 8.5f, Theme.InkSubtle, false, Theme.InputBg,
+        AddLabel(T("DocumentsPath"), 766, 613, 130, 28, 8.5f, Theme.InkSubtle, false, Theme.InputBg,
             ContentAlignment.MiddleRight);
 
         // Logical Keyboard Tab Order
@@ -210,6 +217,7 @@ internal sealed class Dashboard : Form
         shortcutsButton.TabIndex = 14;
         audioButton.TabIndex = 15;
         updateButton.TabIndex = 16;
+        windowsButton.TabIndex = 17;
 
         ResumeLayout(false);
 
@@ -222,22 +230,32 @@ internal sealed class Dashboard : Form
             BackColor = Theme.Surface,
             ForeColor = Theme.Ink
         };
-        menu.Items.Add(new ToolStripMenuItem("Vis Blik", null, (_, _) => ShowDashboard()));
+        menu.Items.Add(new ToolStripMenuItem(T("ShowBlik"), null, (_, _) => ShowDashboard()));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(new ToolStripMenuItem("Screenshot af område", null, async (_, _) => await Run(() => Screenshot(true)))
+        menu.Items.Add(new ToolStripMenuItem(T("RegionScreenshot"), null, async (_, _) => await Run(() => Screenshot(true)))
             { ShortcutKeyDisplayString = ShortcutText(1) });
-        menu.Items.Add(new ToolStripMenuItem("Start / stop optagelse", null, async (_, _) => await Run(ToggleRecord))
+        menu.Items.Add(new ToolStripMenuItem(T("ToggleRecording"), null, async (_, _) => await Run(ToggleRecord))
             { ShortcutKeyDisplayString = ShortcutText(3) });
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(new ToolStripMenuItem("Tilføj udsnit", null, async (_, _) => await Run(NextLong))
+        menu.Items.Add(new ToolStripMenuItem(T("AddSlice"), null, async (_, _) => await Run(NextLong))
             { ShortcutKeyDisplayString = ShortcutText(5) });
-        menu.Items.Add(new ToolStripMenuItem("Gem langt screenshot", null, async (_, _) => await Run(FinishLong))
+        menu.Items.Add(new ToolStripMenuItem(T("SaveLong"), null, async (_, _) => await Run(FinishLong))
             { ShortcutKeyDisplayString = ShortcutText(6) });
 
         shortcutMenuItems.Add(1, (ToolStripMenuItem)menu.Items[2]);
         shortcutMenuItems.Add(3, (ToolStripMenuItem)menu.Items[3]);
         shortcutMenuItems.Add(5, (ToolStripMenuItem)menu.Items[5]);
         shortcutMenuItems.Add(6, (ToolStripMenuItem)menu.Items[6]);
+        menu.Items.Add(new ToolStripSeparator());
+        menu.Items.Add(new ToolStripMenuItem(T("AppSettingsMenu"), null, async (_, _) =>
+        {
+            ShowDashboard();
+            await Run(EditWindows);
+        }));
+        menu.Items.Add(new ToolStripMenuItem(T("ExitBlik"), null, (_, _) =>
+        {
+            if (!busy || recording != null) Close();
+        }));
 
         tray = new NotifyIcon { Icon = appIcon, Text = "Blik", Visible = true, ContextMenuStrip = menu };
         tray.DoubleClick += (_, _) => ShowDashboard();
@@ -529,6 +547,7 @@ internal sealed class Dashboard : Form
     private async Task<Rectangle?> SelectArea(bool region)
     {
         int selected = display.SelectedIndex;
+        captureFeedback?.Dismiss();
         Hide();
         await Task.Delay(170);
         if (!region && selected > 0)
@@ -542,13 +561,14 @@ internal sealed class Dashboard : Form
             await Task.Delay(150);
             return picker.Area;
         }
-        ShowDashboard();
+        if (!inBackground) ShowDashboard();
         return null;
     }
 
     private async Task Screenshot(bool region)
     {
         if (recording != null || scroll != null) return;
+        captureFeedback?.Dismiss();
         Rectangle? area;
         if (region) area = await SelectArea(true);
         else
@@ -562,8 +582,9 @@ internal sealed class Dashboard : Form
         }
         if (area == null) return;
         using var bitmap = ScreenCapture.ScreenImage(area.Value);
-        ShowDashboard();
+        if (!inBackground) ShowDashboard();
         await SaveImage(bitmap, "Screenshot");
+        if (inBackground) ShowCaptureFeedback(T("ScreenshotSaved"), area: area.Value);
     }
 
     private async Task StartLong()
@@ -572,14 +593,14 @@ internal sealed class Dashboard : Form
         var area = await SelectArea(true);
         if (area == null) return;
         if (area.Value.Height < 100)
-            throw new InvalidOperationException("Vælg et dialogområde, der er mindst 100 pixels højt.");
+            throw new InvalidOperationException(T("MinimumArea"));
         scrollArea = area.Value;
         scroll = new ScrollCapture(ScreenCapture.ScreenImage(scrollArea));
         ShowCaptureOutline(scrollArea, video: false);
         UpdateLongMeta();
         UpdateDockVisibility();
         UpdateInteractionState();
-        Say($"Rul til siden eller ned, én retning ad gangen. {ShortcutText(5)} tilføjer · {ShortcutText(6)} gemmer.", StatusTone.Active);
+        Say(T("ScrollInstructions", ShortcutText(5), ShortcutText(6)), StatusTone.Active);
 
     }
 
@@ -607,8 +628,8 @@ internal sealed class Dashboard : Form
             return;
         }
         UpdateLongMeta();
-        ShowCaptureFeedback($"Udsnit tilføjet  ·  {scroll.Count} i alt");
-        Say($"{scroll.Count} udsnit  ·  {scroll.Size.Width} × {scroll.Size.Height} px   |   {ShortcutText(5)} tilføjer · {ShortcutText(6)} gemmer", StatusTone.Active);
+        ShowCaptureFeedback(T("SliceAdded", scroll.Count));
+        Say(T("ScrollStatus", scroll.Count, scroll.Size.Width, scroll.Size.Height, ShortcutText(5), ShortcutText(6)), StatusTone.Active);
     }
 
     private async Task FinishLong()
@@ -616,15 +637,16 @@ internal sealed class Dashboard : Form
         if (scroll == null) return;
         if (!scroll.TryCompose(out var composed))
         {
-            const string message = "Der mangler udsnit. Rul tilbage til det område, der mangler, og tilføj det.";
+            string message = T("MissingSlices");
             Say(message, StatusTone.Warning);
             ShowCaptureFeedback(message, isWarning: true);
             return;
         }
         using var image = composed!;
         EndLong();
-        ShowDashboard();
-        await SaveImage(image, "Dialog");
+        if (!inBackground) ShowDashboard();
+        await SaveImage(image, T("DialogFile"));
+        if (inBackground) ShowCaptureFeedback(T("LongSaved"));
     }
 
     private void EndLong()
@@ -640,7 +662,7 @@ internal sealed class Dashboard : Form
     private void UpdateLongMeta()
     {
         if (scroll == null) return;
-        longMeta.Text = $"{scroll.Count} udsnit  ·  {scroll.Size.Width} × {scroll.Size.Height} px";
+        longMeta.Text = T("ScrollDimensions", scroll.Count, scroll.Size.Width, scroll.Size.Height);
     }
 
     private void UpdateDockVisibility()
@@ -682,30 +704,50 @@ internal sealed class Dashboard : Form
         audioButton.Enabled = !isRecording;
     }
 
+    private Task EditWindows()
+    {
+        using var dialog = new WindowsSettingsDialog(minimizesToTray, (startup, minimize, language) =>
+        {
+            bool previousMinimize = minimizesToTray;
+            WindowsSettings.SetMinimize(minimize);
+            try { WindowsSettings.SetStartup(startup); }
+            catch
+            {
+                WindowsSettings.SetMinimize(previousMinimize);
+                throw;
+            }
+            minimizesToTray = minimize;
+            if (language != SelectedLanguage) SetLanguage(language);
+        });
+        if (dialog.ShowDialog(this) == DialogResult.OK)
+            Say(T(NeedsRestart ? "RestartForLanguage" : "SettingsSaved"), StatusTone.Success);
+        return Task.CompletedTask;
+    }
+
     private async Task CheckUpdates()
     {
         if (recording != null || scroll != null)
         {
-            Say("Afslut den aktive optagelse, før du opdaterer.", StatusTone.Warning);
+            Say(T("StopBeforeUpdate"), StatusTone.Warning);
             return;
         }
 
-        Say("Tjekker GitHub for opdateringer…", StatusTone.Active);
+        Say(T("CheckingUpdates"), StatusTone.Active);
         var release = await AppUpdates.CheckAsync();
         if (release == null)
         {
-            Say($"Ingen nyere udgivelse fundet  ·  Version {AppUpdates.Current.ToString(3)}", StatusTone.Idle);
+            Say(T("UpToDate", AppUpdates.Current.ToString(3)), StatusTone.Idle);
             return;
         }
 
         using var dialog = new UpdateDialog(release.Version);
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
-            Say($"Version {release.Version} kan installeres senere.", StatusTone.Idle);
+            Say(T("UpdateDeferred", release.Version), StatusTone.Idle);
             return;
         }
 
-        Say($"Henter version {release.Version}…", StatusTone.Active);
+        Say(T("DownloadingUpdate", release.Version), StatusTone.Active);
         await AppUpdates.StageAndStartAsync(release);
         Close();
     }
@@ -717,9 +759,9 @@ internal sealed class Dashboard : Form
         ShowDashboard();
         using var dialog = new EncoderSetupDialog();
         if (dialog.ShowDialog(this) != DialogResult.OK) return null;
-        Say("Henter FFmpeg fra GitHub…", StatusTone.Active);
+        Say(T("DownloadingEncoder"), StatusTone.Active);
         var encoder = await EncoderSetup.DownloadAsync();
-        Say("FFmpeg er klar til videooptagelse.", StatusTone.Success);
+        Say(T("EncoderReady"), StatusTone.Success);
         return encoder;
     }
 
@@ -728,18 +770,18 @@ internal sealed class Dashboard : Form
         if (recording != null) return;
         var encoder = await GetEncoder();
         if (encoder == null) return;
-        Say("Finder lydenheder…", StatusTone.Active);
+        Say(T("FindingAudio"), StatusTone.Active);
         var inputs = await AudioInput.ListAsync(encoder);
         using var dialog = new AudioDialog(inputs, audioInput);
         if (dialog.ShowDialog(this) == DialogResult.OK)
         {
             audioInput = dialog.SelectedInput;
-            audioButton.Text = audioInput == null ? "Lyd: Fra" : "Lyd: Til";
-            audioButton.AccessibleName = audioInput == null ? "Lyd fra. Vælg lydenhed." : $"Lyd til: {audioInput.Name}. Vælg lydenhed.";
+            audioButton.Text = audioInput == null ? T("AudioOff") : T("AudioOn");
+            audioButton.AccessibleName = audioInput == null ? T("AudioOffAccessible") : T("AudioOnAccessible", audioInput.Name);
             audioButton.Invalidate();
         }
 
-        Say(audioInput == null ? "Video optages uden lyd." : $"Valgt lydkilde  ·  {audioInput.Name}", StatusTone.Idle);
+        Say(audioInput == null ? T("VideoSilent") : T("SelectedAudio", audioInput.Name), StatusTone.Idle);
     }
 
     private async Task ToggleRecord()
@@ -749,7 +791,7 @@ internal sealed class Dashboard : Form
         {
             stopping = true;
             UpdateInteractionState();
-            Say("Gør MP4-filen klar…", StatusTone.Recording);
+            Say(T("FinalizingVideo"), StatusTone.Recording);
             try
             {
                 if (!recording.HasExited)
@@ -766,7 +808,7 @@ internal sealed class Dashboard : Form
         if (encoder == null) return;
         var area = await SelectArea(false);
         if (area == null) return;
-        string path = NewPath("Optagelse", ".mp4");
+        string path = NewPath(T("RecordingFile"), ".mp4");
         string temporary = path + ".part.mp4";
         int[] rates = [15, 30, 60];
         var process = ScreenCapture.Record(encoder, area.Value, rates[fps.SelectedIndex], cursor.Checked, temporary, audioInput);
@@ -789,10 +831,10 @@ internal sealed class Dashboard : Form
             await process.WaitForExitAsync();
             string error = (await errors).Trim();
             if (process.ExitCode != 0 || !File.Exists(temporary) || new FileInfo(temporary).Length == 0)
-                throw new InvalidOperationException(string.IsNullOrEmpty(error) ? "Optagelsen blev ikke gemt." : error);
+                throw new InvalidOperationException(string.IsNullOrEmpty(error) ? T("RecordingNotSaved") : error);
             File.Move(temporary, path);
             RefreshRecent();
-            Say($"Gemt  ·  {Path.GetFileName(path)}", StatusTone.Success);
+            Say(T("SavedFile", Path.GetFileName(path)), StatusTone.Success);
         }
         catch (Exception ex)
         {
@@ -800,7 +842,7 @@ internal sealed class Dashboard : Form
             {
                 try { File.Delete(temporary); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             }
-            Say($"Optagelse mislykkedes  ·  {ex.Message}", StatusTone.Error);
+            Say(T("RecordingFailed", ex.Message), StatusTone.Error);
         }
         finally
         {
@@ -812,12 +854,13 @@ internal sealed class Dashboard : Form
             stopping = false;
             tray.Icon = appIcon;
             videoButton.SetContent(
-                "Start skærmoptagelse",
-                "Optag område eller skærm som MP4",
+                T("StartRecording"),
+                T("RecordingSubtitle"),
                 ShortcutText(3),
                 GlyphKind.Video);
             UpdateInteractionState();
-            ShowDashboard();
+            if (exitAfterRecording) Close();
+            else if (!inBackground) ShowDashboard();
         }
     }
 
@@ -826,13 +869,13 @@ internal sealed class Dashboard : Form
         if (stopping) return;
         string time = elapsed.Elapsed.ToString(@"hh\:mm\:ss");
         videoButton.SetContent(
-            "Stop optagelse",
-            audioInput == null ? "Optager video uden lyd" : "Optager video med lyd",
+            T("StopRecording"),
+            audioInput == null ? T("RecordingSilent") : T("RecordingWithAudio"),
             ShortcutText(3),
             GlyphKind.RecordDot,
             recording: true,
             timer: time);
-        Say($"Optager {time}  ·  {ShortcutText(3)} stopper. Du kan også bruge Blik-ikonet.", StatusTone.Recording);
+        Say(T("RecordingStatus", time, ShortcutText(3)), StatusTone.Recording);
     }
 
     private async Task SaveImage(Bitmap bitmap, string prefix)
@@ -845,16 +888,16 @@ internal sealed class Dashboard : Form
             try
             {
                 await CopyImage(bitmap);
-                Say($"Gemt og kopieret  ·  {Path.GetFileName(path)}", StatusTone.Success);
+                Say(T("SavedAndCopied", Path.GetFileName(path)), StatusTone.Success);
                 return;
             }
             catch (ExternalException)
             {
-                Say("Billedet er gemt. Udklipsholderen er optaget.", StatusTone.Warning);
+                Say(T("ClipboardBusy"), StatusTone.Warning);
                 return;
             }
         }
-        Say($"Gemt  ·  {Path.GetFileName(path)}", StatusTone.Success);
+        Say(T("SavedFile", Path.GetFileName(path)), StatusTone.Success);
     }
 
     private static async Task CopyImage(Bitmap bitmap)
@@ -894,26 +937,44 @@ internal sealed class Dashboard : Form
 
         if (latest == null)
         {
-            recent.Text = "Ingen optagelser endnu";
+            recent.Text = T("NoRecordings");
             recent.ForeColor = Theme.InkSecondary;
-            recent.AccessibleName = "Seneste fil: Ingen optagelser endnu";
+            recent.AccessibleName = T("NoRecentAccessible");
         }
         else
         {
             string name = Path.GetFileName(latest);
             recent.Text = name;
             recent.ForeColor = Theme.Ink;
-            recent.AccessibleName = $"Seneste fil: {name}";
+            recent.AccessibleName = T("RecentAccessible", name);
         }
 
         UpdateDockVisibility();
     }
 
-    private void ShowDashboard()
+    public void StartInBackground()
     {
+        inBackground = true;
+        _ = Handle; // Global shortcuts need a window handle even when the dashboard stays hidden.
+    }
+
+    public void ShowDashboard()
+    {
+        inBackground = false;
         Show();
         if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
         Activate();
+    }
+
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        if (minimizesToTray && Visible && WindowState == FormWindowState.Minimized)
+        {
+            inBackground = true;
+            Hide();
+            WindowState = FormWindowState.Normal;
+        }
     }
 
     private void Say(string message, StatusTone tone = StatusTone.Idle)
@@ -939,10 +1000,10 @@ internal sealed class Dashboard : Form
         captureOutline.ShowArea(area, video);
     }
 
-    private void ShowCaptureFeedback(string message, bool isWarning = false)
+    private void ShowCaptureFeedback(string message, bool isWarning = false, Rectangle? area = null)
     {
         captureFeedback ??= new CaptureFeedback();
-        captureFeedback.ShowMessage(scrollArea, message, isWarning);
+        captureFeedback.ShowMessage(area ?? scrollArea, message, isWarning);
     }
 
     private static void Open(string path) => Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
@@ -953,7 +1014,7 @@ internal sealed class Dashboard : Form
     {
         if (recording != null || scroll != null)
         {
-            Say("Afslut den aktive optagelse, før du ændrer genveje.", StatusTone.Warning);
+            Say(T("StopBeforeShortcuts"), StatusTone.Warning);
             return Task.CompletedTask;
         }
 
@@ -965,20 +1026,20 @@ internal sealed class Dashboard : Form
             using var dialog = new ShortcutDialog(shortcuts, values =>
             {
                 var duplicate = values.GroupBy(value => value).FirstOrDefault(group => group.Count() > 1);
-                if (duplicate != null) return $"{ShortcutSettings.Describe(duplicate.Key)} er valgt til flere handlinger.";
+                if (duplicate != null) return T("DuplicateShortcut", ShortcutSettings.Describe(duplicate.Key));
 
                 string? failure = RegisterShortcuts(values);
                 if (failure != null)
                 {
                     UnregisterShortcuts();
-                    return $"{failure} kunne ikke registreres. Vælg en anden genvej.";
+                    return T("ShortcutRegistration", failure);
                 }
 
                 try { ShortcutSettings.Save(values); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
                     UnregisterShortcuts();
-                    return "Genvejene kunne ikke gemmes. Kontrollér adgangen til Bliks indstillinger.";
+                    return T("ShortcutsSaveFailed");
                 }
 
                 shortcuts = values;
@@ -992,8 +1053,8 @@ internal sealed class Dashboard : Form
             shortcutsAvailable = saved || RegisterShortcuts(shortcuts) == null;
             UpdateShortcutLabels();
         }
-        if (saved) Say("Dine genveje er gemt.", StatusTone.Success);
-        else if (!shortcutsAvailable) Say("Nogle genveje er optaget. Brug knapperne eller Blik-ikonet.", StatusTone.Warning);
+        if (saved) Say(T("ShortcutsSaved"), StatusTone.Success);
+        else if (!shortcutsAvailable) Say(T("ShortcutsBusyHelp"), StatusTone.Warning);
         return Task.CompletedTask;
     }
 
@@ -1028,14 +1089,14 @@ internal sealed class Dashboard : Form
         }
 
         nextButton.ShortcutText = ShortcutText(5);
-        nextButton.AccessibleName = $"Tilføj udsnit ({ShortcutText(5)})";
+        nextButton.AccessibleName = T("AddSliceAccessible", ShortcutText(5));
         nextButton.Invalidate();
         saveLong.ShortcutText = ShortcutText(6);
-        saveLong.AccessibleName = $"Gem ({ShortcutText(6)})";
+        saveLong.AccessibleName = T("SaveAccessible", ShortcutText(6));
         saveLong.Invalidate();
         foreach (var (id, item) in shortcutMenuItems) item.ShortcutKeyDisplayString = ShortcutText(id);
 
-        shortcutHint.Text = shortcutsAvailable ? "Globale genveje aktive" : "Nogle genveje er optaget";
+        shortcutHint.Text = shortcutsAvailable ? T("ShortcutsActive") : T("ShortcutsBusy");
         shortcutHint.ForeColor = shortcutsAvailable ? Theme.InkSubtle : Theme.Amber;
     }
 
@@ -1051,9 +1112,9 @@ internal sealed class Dashboard : Form
         base.OnShown(e);
         if (!shortcutsAvailable)
         {
-            shortcutHint.Text = "Nogle genveje er optaget";
+            shortcutHint.Text = T("ShortcutsBusy");
             shortcutHint.ForeColor = Theme.Amber;
-            Say("Nogle genveje er optaget. Brug knapperne eller Blik-ikonet.", StatusTone.Warning);
+            Say(T("ShortcutsBusyHelp"), StatusTone.Warning);
         }
     }
 
@@ -1083,6 +1144,7 @@ internal sealed class Dashboard : Form
         if (recording != null)
         {
             e.Cancel = true;
+            exitAfterRecording = true;
             _ = Run(ToggleRecord);
             return;
         }

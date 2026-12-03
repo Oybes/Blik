@@ -52,7 +52,7 @@ internal static class ScreenCapture
             "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", "-n", path
         }) start.ArgumentList.Add(arg);
-        return Process.Start(start) ?? throw new InvalidOperationException("FFmpeg kunne ikke startes.");
+        return Process.Start(start) ?? throw new InvalidOperationException(T("FfmpegStartFailed"));
     }
 }
 
@@ -131,7 +131,7 @@ internal sealed class RegionPicker : Form
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
         }
 
-        const string hudText = "Træk for at vælge område   ·   Esc annullerer";
+        string hudText = T("RegionHint");
         var hudSize = TextRenderer.MeasureText(g, hudText, hudFont, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.NoPadding);
         int hudW = hudSize.Width + 44;
         int hudH = 42;
@@ -223,12 +223,12 @@ internal sealed class ScrollCapture : IDisposable
         var vertical = MatchAxis(previous, frame, horizontal: false);
         var horizontal = MatchAxis(previous, frame, horizontal: true);
         if (vertical.Shift == 0 && horizontal.Shift == 0 && Math.Min(vertical.Score, horizontal.Score) == 0)
-            return "Udsnittet er uændret. Rul til siden eller op eller ned, og prøv igen.";
+            return T("UnchangedSlice");
         if (vertical.Shift == 0) vertical.Score = double.PositiveInfinity;
         if (horizontal.Shift == 0) horizontal.Score = double.PositiveInfinity;
         if (Math.Min(vertical.Score, horizontal.Score) == double.PositiveInfinity ||
             Math.Abs(vertical.Score - horizontal.Score) < 0.045)
-            return "Intet sikkert overlap. Rul kun i én retning ad gangen, og behold noget af det forrige udsnit.";
+            return T("NoOverlap");
 
         var movement = vertical.Score < horizontal.Score ? new Point(0, vertical.Shift) : new Point(horizontal.Shift, 0);
         var position = new Point(current.X + movement.X, current.Y + movement.Y);
@@ -236,7 +236,7 @@ internal sealed class ScrollCapture : IDisposable
         if (expanded.Width > 24000 || expanded.Height > 24000 ||
             (long)expanded.Width * expanded.Height > 40_000_000 ||
             (!tiles.ContainsKey(position) && (long)(tiles.Count + 1) * viewport.Width * viewport.Height > 80_000_000))
-            return "Billedet har nået størrelsesgrænsen.";
+            return T("SizeLimit");
 
         if (tiles.Remove(position, out var old)) old.Dispose();
         tiles.Add(position, frame);

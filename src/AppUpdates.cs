@@ -34,7 +34,7 @@ internal static class AppUpdates
         string? tag = release.GetProperty("tag_name").GetString();
         if (tag == null || !tag.StartsWith('v') || !Version.TryParse(tag[1..], out var version) ||
             version.Build < 0 || version.Revision >= 0)
-            throw new InvalidDataException("Udgivelsen har et ukendt versionsnummer.");
+            throw new InvalidDataException(T("InvalidReleaseVersion"));
         if (version <= new Version(current.Major, current.Minor, Math.Max(0, current.Build))) return null;
 
         var expected = new Uri($"https://github.com/{Repository}/releases/download/{tag}/{AssetName}");
@@ -49,14 +49,14 @@ internal static class AppUpdates
                 digest[7..].All(Uri.IsHexDigit))
                 return new Release(version, expected, size, digest[7..]);
         }
-        throw new InvalidDataException("Udgivelsen mangler en verificerbar Blik.exe.");
+        throw new InvalidDataException(T("MissingUpdateAsset"));
     }
 
     public static async Task StageAndStartAsync(Release release)
     {
-        string installed = Environment.ProcessPath ?? throw new InvalidOperationException("Blik kunne ikke finde sin installationsmappe.");
+        string installed = Environment.ProcessPath ?? throw new InvalidOperationException(T("InstallFolderMissing"));
         if (!Path.GetFileName(installed).Equals(AssetName, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Opdatering kræver, at Blik startes fra Blik.exe.");
+            throw new InvalidOperationException(T("UpdateExeRequired"));
 
         string probe = Path.Combine(Path.GetDirectoryName(installed)!, $".blik-{Guid.NewGuid():N}.tmp");
         using (new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose)) { }
@@ -76,7 +76,7 @@ internal static class AppUpdates
             start.ArgumentList.Add("--apply-update");
             start.ArgumentList.Add(Environment.ProcessId.ToString());
             start.ArgumentList.Add(installed);
-            using var process = Process.Start(start) ?? throw new InvalidOperationException("Opdateringen kunne ikke startes.");
+            using var process = Process.Start(start) ?? throw new InvalidOperationException(T("UpdateLaunchFailed"));
         }
         catch
         {
@@ -94,13 +94,13 @@ internal static class AppUpdates
         while ((count = await input.ReadAsync(buffer, token)) != 0)
         {
             total += count;
-            if (total > size) throw new InvalidDataException("Den hentede fil har forkert størrelse.");
+            if (total > size) throw new InvalidDataException(T("WrongDownloadSize"));
             sha.AppendData(buffer, 0, count);
             await output.WriteAsync(buffer.AsMemory(0, count), token);
         }
         if (total != size ||
             !Convert.ToHexString(sha.GetHashAndReset()).Equals(digest, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Den hentede fil består ikke integritetskontrollen.");
+            throw new InvalidDataException(T("FailedIntegrityCheck"));
     }
 
     public static void Apply(int parentId, string installed)
@@ -114,7 +114,7 @@ internal static class AppUpdates
             if (!IsStaged(staged) || !Path.IsPathFullyQualified(installed) ||
                 !Path.GetFileName(installed).Equals(AssetName, StringComparison.OrdinalIgnoreCase) ||
                 staged.Equals(installed, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Placeringen af Blik.exe kunne ikke bekræftes.");
+                throw new InvalidOperationException(T("UnknownExeLocation"));
             WaitForExit(parentId, 20000);
             File.Copy(staged, pending);
             File.Replace(pending, installed, backup);
@@ -124,7 +124,7 @@ internal static class AppUpdates
             start.ArgumentList.Add("--cleanup-update");
             start.ArgumentList.Add(Environment.ProcessId.ToString());
             start.ArgumentList.Add(staged);
-            using var process = Process.Start(start) ?? throw new InvalidOperationException("Den nye Blik kunne ikke startes.");
+            using var process = Process.Start(start) ?? throw new InvalidOperationException(T("UpdatedBlikLaunchFailed"));
         }
         catch (Exception ex)
         {
@@ -134,7 +134,7 @@ internal static class AppUpdates
                 if (File.Exists(pending)) File.Delete(pending);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-            MessageBox.Show(ex.Message, "Blik · Opdatering", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(ex.Message, T("UpdateAlertTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -151,7 +151,7 @@ internal static class AppUpdates
         try
         {
             using var process = Process.GetProcessById(processId);
-            if (!process.WaitForExit(timeout)) throw new TimeoutException("Luk Blik, og prøv at opdatere igen.");
+            if (!process.WaitForExit(timeout)) throw new TimeoutException(T("CloseAndRetry"));
         }
         catch (ArgumentException) { } // The other process has already exited.
     }
@@ -175,11 +175,11 @@ internal static class AppUpdates
 internal sealed class UpdateDialog : BlikDialog
 {
     public UpdateDialog(Version version)
-        : base("Opdater Blik", $"Version {version} er klar. Hent og genstart Blik nu?", new Size(480, 148))
+        : base(T("UpdateBlik"), T("UpdatePrompt", version), new Size(480, 148))
     {
-        var cancel = AddButton("Senere", new Rectangle(188, 94, 116, 36), result: DialogResult.Cancel);
+        var cancel = AddButton(T("Later"), new Rectangle(188, 94, 116, 36), result: DialogResult.Cancel);
         CancelButton = cancel;
-        AddButton("Opdater", new Rectangle(316, 94, 140, 36), BlikButtonVariant.Primary, DialogResult.OK);
+        AddButton(T("UpdateAction"), new Rectangle(316, 94, 140, 36), BlikButtonVariant.Primary, DialogResult.OK);
         Shown += (_, _) => cancel.Focus();
     }
 }

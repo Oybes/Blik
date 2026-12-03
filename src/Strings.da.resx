@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Header" xml:space="preserve"><value>Skærmfangst &amp; optagelse  ·  v{0}</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Åbn mappe</value></data>
+  <data name="Updates" xml:space="preserve"><value>Opdateringer</value></data>
+  <data name="ShortcutsButton" xml:space="preserve"><value>Genveje…</value></data>
+  <data name="HeroTitle" xml:space="preserve"><value>Fang det, du ser.</value></data>
+  <data name="HeroSubtitle" xml:space="preserve"><value>Screenshots, optagelser og lange dialoger</value></data>
+  <data name="CaptureHeading" xml:space="preserve"><value>Optag</value></data>
+  <data name="ShortcutsActive" xml:space="preserve"><value>Globale genveje aktive</value></data>
+  <data name="RegionScreenshot" xml:space="preserve"><value>Screenshot af område</value></data>
+  <data name="RegionSubtitle" xml:space="preserve"><value>Markér et udsnit og gem som PNG</value></data>
+  <data name="ScreenScreenshot" xml:space="preserve"><value>Screenshot af skærm</value></data>
+  <data name="ScreenSubtitle" xml:space="preserve"><value>Gem valgt skærm eller skærmen under musen</value></data>
+  <data name="StartRecording" xml:space="preserve"><value>Start skærmoptagelse</value></data>
+  <data name="RecordingSubtitle" xml:space="preserve"><value>Optag område eller skærm som MP4</value></data>
+  <data name="LongScreenshot" xml:space="preserve"><value>Langt screenshot</value></data>
+  <data name="LongSubtitle" xml:space="preserve"><value>Saml lange sagsdialoger i ét billede</value></data>
+  <data name="Settings" xml:space="preserve"><value>Indstillinger</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Lyd: Fra</value></data>
+  <data name="AudioOn" xml:space="preserve"><value>Lyd: Til</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Optageområde</value></data>
+  <data name="SelectArea" xml:space="preserve"><value>Markér område</value></data>
+  <data name="ScreenNumber" xml:space="preserve"><value>Skærm {0}  ·  {1} × {2}</value></data>
+  <data name="Primary" xml:space="preserve"><value>  ·  Primær</value></data>
+  <data name="AllScreens" xml:space="preserve"><value>Alle skærme</value></data>
+  <data name="FrameRate" xml:space="preserve"><value>Billedfrekvens</value></data>
+  <data name="ShowCursor" xml:space="preserve"><value>Vis musemarkør i video</value></data>
+  <data name="CopyPng" xml:space="preserve"><value>Kopiér PNG automatisk</value></data>
+  <data name="LongActive" xml:space="preserve"><value>LANGT SCREENSHOT AKTIVT</value></data>
+  <data name="AddSlice" xml:space="preserve"><value>Tilføj udsnit</value></data>
+  <data name="Save" xml:space="preserve"><value>Gem</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuller</value></data>
+  <data name="LongCancelled" xml:space="preserve"><value>Langt screenshot annulleret.</value></data>
+  <data name="RecentFile" xml:space="preserve"><value>SENESTE FIL</value></data>
+  <data name="NoRecordings" xml:space="preserve"><value>Ingen optagelser endnu</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Åbn fil</value></data>
+  <data name="CopyImage" xml:space="preserve"><value>Kopiér billede</value></data>
+  <data name="ImageCopied" xml:space="preserve"><value>Billedet er kopieret.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Klar</value></data>
+  <data name="ShowBlik" xml:space="preserve"><value>Vis Blik</value></data>
+  <data name="ToggleRecording" xml:space="preserve"><value>Start / stop optagelse</value></data>
+  <data name="SaveLong" xml:space="preserve"><value>Gem langt screenshot</value></data>
+  <data name="ExitBlik" xml:space="preserve"><value>Afslut Blik</value></data>
+  <data name="ScreenshotSaved" xml:space="preserve"><value>Screenshot gemt</value></data>
+  <data name="MinimumArea" xml:space="preserve"><value>Vælg et dialogområde, der er mindst 100 pixels højt.</value></data>
+  <data name="ScrollInstructions" xml:space="preserve"><value>Rul til siden eller ned, én retning ad gangen. {0} tilføjer · {1} gemmer.</value></data>
+  <data name="SliceAdded" xml:space="preserve"><value>Udsnit tilføjet  ·  {0} i alt</value></data>
+  <data name="ScrollStatus" xml:space="preserve"><value>{0} udsnit  ·  {1} × {2} px   |   {3} tilføjer · {4} gemmer</value></data>
+  <data name="MissingSlices" xml:space="preserve"><value>Der mangler udsnit. Rul tilbage til det område, der mangler, og tilføj det.</value></data>
+  <data name="LongSaved" xml:space="preserve"><value>Langt screenshot gemt</value></data>
+  <data name="ScrollDimensions" xml:space="preserve"><value>{0} udsnit  ·  {1} × {2} px</value></data>
+  <data name="StopBeforeUpdate" xml:space="preserve"><value>Afslut den aktive optagelse, før du opdaterer.</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Tjekker GitHub for opdateringer…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Ingen nyere udgivelse fundet  ·  Version {0}</value></data>
+  <data name="UpdateDeferred" xml:space="preserve"><value>Version {0} kan installeres senere.</value></data>
+  <data name="DownloadingUpdate" xml:space="preserve"><value>Henter version {0}…</value></data>
+  <data name="DownloadingEncoder" xml:space="preserve"><value>Henter FFmpeg fra GitHub…</value></data>
+  <data name="EncoderReady" xml:space="preserve"><value>FFmpeg er klar til videooptagelse.</value></data>
+  <data name="FindingAudio" xml:space="preserve"><value>Finder lydenheder…</value></data>
+  <data name="AudioOffAccessible" xml:space="preserve"><value>Lyd fra. Vælg lydenhed.</value></data>
+  <data name="AudioOnAccessible" xml:space="preserve"><value>Lyd til: {0}. Vælg lydenhed.</value></data>
+  <data name="VideoSilent" xml:space="preserve"><value>Video optages uden lyd.</value></data>
+  <data name="SelectedAudio" xml:space="preserve"><value>Valgt lydkilde  ·  {0}</value></data>
+  <data name="FinalizingVideo" xml:space="preserve"><value>Gør MP4-filen klar…</value></data>
+  <data name="RecordingNotSaved" xml:space="preserve"><value>Optagelsen blev ikke gemt.</value></data>
+  <data name="SavedFile" xml:space="preserve"><value>Gemt  ·  {0}</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Optagelse mislykkedes  ·  {0}</value></data>
+  <data name="StopRecording" xml:space="preserve"><value>Stop optagelse</value></data>
+  <data name="RecordingSilent" xml:space="preserve"><value>Optager video uden lyd</value></data>
+  <data name="RecordingWithAudio" xml:space="preserve"><value>Optager video med lyd</value></data>
+  <data name="RecordingStatus" xml:space="preserve"><value>Optager {0}  ·  {1} stopper. Du kan også bruge Blik-ikonet.</value></data>
+  <data name="SavedAndCopied" xml:space="preserve"><value>Gemt og kopieret  ·  {0}</value></data>
+  <data name="ClipboardBusy" xml:space="preserve"><value>Billedet er gemt. Udklipsholderen er optaget.</value></data>
+  <data name="NoRecentAccessible" xml:space="preserve"><value>Seneste fil: Ingen optagelser endnu</value></data>
+  <data name="RecentAccessible" xml:space="preserve"><value>Seneste fil: {0}</value></data>
+  <data name="StopBeforeShortcuts" xml:space="preserve"><value>Afslut den aktive optagelse, før du ændrer genveje.</value></data>
+  <data name="DuplicateShortcut" xml:space="preserve"><value>{0} er valgt til flere handlinger.</value></data>
+  <data name="ShortcutRegistration" xml:space="preserve"><value>{0} kunne ikke registreres. Vælg en anden genvej.</value></data>
+  <data name="ShortcutsSaveFailed" xml:space="preserve"><value>Genvejene kunne ikke gemmes. Kontrollér adgangen til Bliks indstillinger.</value></data>
+  <data name="ShortcutsSaved" xml:space="preserve"><value>Dine genveje er gemt.</value></data>
+  <data name="ShortcutsBusy" xml:space="preserve"><value>Nogle genveje er optaget</value></data>
+  <data name="ShortcutsBusyHelp" xml:space="preserve"><value>Nogle genveje er optaget. Brug knapperne eller Blik-ikonet.</value></data>
+  <data name="AddSliceAccessible" xml:space="preserve"><value>Tilføj udsnit ({0})</value></data>
+  <data name="SaveAccessible" xml:space="preserve"><value>Gem ({0})</value></data>
+  <data name="RegionHint" xml:space="preserve"><value>Træk for at vælge område   ·   Esc annullerer</value></data>
+  <data name="UnchangedSlice" xml:space="preserve"><value>Udsnittet er uændret. Rul til siden eller op eller ned, og prøv igen.</value></data>
+  <data name="NoOverlap" xml:space="preserve"><value>Intet sikkert overlap. Rul kun i én retning ad gangen, og behold noget af det forrige udsnit.</value></data>
+  <data name="SizeLimit" xml:space="preserve"><value>Billedet har nået størrelsesgrænsen.</value></data>
+  <data name="NoAudioDevices" xml:space="preserve"><value>Windows fandt ingen optageenheder.</value></data>
+  <data name="AudioTitle" xml:space="preserve"><value>Lyd til video</value></data>
+  <data name="AudioPrompt" xml:space="preserve"><value>Vælg en lydenhed til videooptagelse.</value></data>
+  <data name="AudioInput" xml:space="preserve"><value>Lydenhed</value></data>
+  <data name="NoAudio" xml:space="preserve"><value>Uden lyd</value></data>
+  <data name="Choose" xml:space="preserve"><value>Vælg</value></data>
+  <data name="AudioTimeout" xml:space="preserve"><value>Windows svarede ikke, da Blik søgte efter lydenheder.</value></data>
+  <data name="StartLongShortcut" xml:space="preserve"><value>Start langt screenshot</value></data>
+  <data name="ToggleRecordingShortcut" xml:space="preserve"><value>Start / stop skærmoptagelse</value></data>
+  <data name="SpaceKey" xml:space="preserve"><value>Mellemrum</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Genveje</value></data>
+  <data name="ShortcutPrompt" xml:space="preserve"><value>Vælg et felt, og tryk din nye genvej med Ctrl eller Alt.</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Gendan standarder</value></data>
+  <data name="SaveShortcuts" xml:space="preserve"><value>Gem genveje</value></data>
+  <data name="CurrentShortcut" xml:space="preserve"><value>Aktuel genvej: {0}. Tryk en tast kombineret med Ctrl eller Alt.</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Vælg Ctrl eller Alt sammen med fx et bogstav, tal eller en F-tast.</value></data>
+  <data name="InvalidReleaseVersion" xml:space="preserve"><value>Udgivelsen har et ukendt versionsnummer.</value></data>
+  <data name="MissingUpdateAsset" xml:space="preserve"><value>Udgivelsen mangler en verificerbar Blik.exe.</value></data>
+  <data name="InstallFolderMissing" xml:space="preserve"><value>Blik kunne ikke finde sin installationsmappe.</value></data>
+  <data name="UpdateExeRequired" xml:space="preserve"><value>Opdatering kræver, at Blik startes fra Blik.exe.</value></data>
+  <data name="UpdateLaunchFailed" xml:space="preserve"><value>Opdateringen kunne ikke startes.</value></data>
+  <data name="WrongDownloadSize" xml:space="preserve"><value>Den hentede fil har forkert størrelse.</value></data>
+  <data name="FailedIntegrityCheck" xml:space="preserve"><value>Den hentede fil består ikke integritetskontrollen.</value></data>
+  <data name="UnknownExeLocation" xml:space="preserve"><value>Placeringen af Blik.exe kunne ikke bekræftes.</value></data>
+  <data name="UpdatedBlikLaunchFailed" xml:space="preserve"><value>Den nye Blik kunne ikke startes.</value></data>
+  <data name="UpdateAlertTitle" xml:space="preserve"><value>Blik · Opdatering</value></data>
+  <data name="CloseAndRetry" xml:space="preserve"><value>Luk Blik, og prøv at opdatere igen.</value></data>
+  <data name="UpdateBlik" xml:space="preserve"><value>Opdater Blik</value></data>
+  <data name="UpdatePrompt" xml:space="preserve"><value>Version {0} er klar. Hent og genstart Blik nu?</value></data>
+  <data name="Later" xml:space="preserve"><value>Senere</value></data>
+  <data name="UpdateAction" xml:space="preserve"><value>Opdater</value></data>
+  <data name="FfmpegStartFailed" xml:space="preserve"><value>FFmpeg kunne ikke startes.</value></data>
+  <data name="EncoderArchiveMissing" xml:space="preserve"><value>FFmpeg-arkivet mangler de forventede filer.</value></data>
+  <data name="EncoderInstallFailed" xml:space="preserve"><value>FFmpeg kunne ikke installeres.</value></data>
+  <data name="SetupVideo" xml:space="preserve"><value>Klargør videooptagelse</value></data>
+  <data name="DownloadFfmpegPrompt" xml:space="preserve"><value>Hent FFmpeg fra GyanD på GitHub (ca. 101 MiB)?</value></data>
+  <data name="DownloadFfmpeg" xml:space="preserve"><value>Hent FFmpeg</value></data>
+  <data name="StartupExeRequired" xml:space="preserve"><value>Windows-start kræver, at Blik åbnes fra Blik.exe.</value></data>
+  <data name="ShorterExePath" xml:space="preserve"><value>Placér Blik.exe i en mappe med en kortere sti.</value></data>
+  <data name="LaunchAtLogin" xml:space="preserve"><value>Start Blik, når jeg logger ind</value></data>
+  <data name="MinimizeToTray" xml:space="preserve"><value>Minimér Blik til ikonet ved uret</value></data>
+  <data name="AppSettingsMenu" xml:space="preserve"><value>Appindstillinger…</value></data>
+  <data name="AppSettings" xml:space="preserve"><value>Appindstillinger</value></data>
+  <data name="AppSettingsInfo" xml:space="preserve"><value>Vælg sprog, opstart og minimering.</value></data>
+  <data name="Language" xml:space="preserve"><value>Sprog</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>Følg Windows</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>Indstillinger gemt.</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Indstillinger gemt. Genstart Blik for at skifte sprog.</value></data>
+  <data name="DocumentsPath" xml:space="preserve"><value>Dokumenter\Blik</value></data>
+  <data name="InitialSlice" xml:space="preserve"><value>1 udsnit  ·  0 px</value></data>
+  <data name="RecordingFile" xml:space="preserve"><value>Optagelse</value></data>
+  <data name="DialogFile" xml:space="preserve"><value>Dialog</value></data>
+</root>

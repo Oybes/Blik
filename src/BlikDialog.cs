@@ -66,21 +66,21 @@ internal sealed class AudioDialog : BlikDialog
     public AudioInput? SelectedInput => choice.SelectedItem as AudioInput;
 
     public AudioDialog(IReadOnlyList<AudioInput> inputs, AudioInput? current)
-        : base("Lyd til video", inputs.Count == 0 ? "Windows fandt ingen optageenheder." :
-            "Vælg en lydenhed til videooptagelse.", new Size(520, 200))
+        : base(T("AudioTitle"), inputs.Count == 0 ? T("NoAudioDevices") :
+            T("AudioPrompt"), new Size(520, 200))
     {
         choice = new DarkComboBox
         {
             Bounds = new Rectangle(24, 92, 472, 38), DropDownStyle = ComboBoxStyle.DropDownList,
-            AccessibleName = "Lydenhed"
+            AccessibleName = T("AudioInput")
         };
-        choice.Items.Add("Uden lyd");
+        choice.Items.Add(T("NoAudio"));
         foreach (var input in inputs) choice.Items.Add(input);
         choice.SelectedIndex = inputs.ToList().FindIndex(input => input.Identifier == current?.Identifier) + 1;
         Controls.Add(choice);
 
-        CancelButton = AddButton("Annuller", new Rectangle(225, 148, 130, 36), result: DialogResult.Cancel);
-        AcceptButton = AddButton("Vælg", new Rectangle(367, 148, 129, 36),
+        CancelButton = AddButton(T("Cancel"), new Rectangle(225, 148, 130, 36), result: DialogResult.Cancel);
+        AcceptButton = AddButton(T("Choose"), new Rectangle(367, 148, 129, 36),
             BlikButtonVariant.Primary, DialogResult.OK);
     }
 }

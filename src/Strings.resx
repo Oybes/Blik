@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Header" xml:space="preserve"><value>Screen capture &amp; recording  ·  v{0}</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="ShortcutsButton" xml:space="preserve"><value>Shortcuts…</value></data>
+  <data name="HeroTitle" xml:space="preserve"><value>Capture what you see.</value></data>
+  <data name="HeroSubtitle" xml:space="preserve"><value>Screenshots, recordings and scrolling capture</value></data>
+  <data name="CaptureHeading" xml:space="preserve"><value>Capture</value></data>
+  <data name="ShortcutsActive" xml:space="preserve"><value>Global shortcuts active</value></data>
+  <data name="RegionScreenshot" xml:space="preserve"><value>Area screenshot</value></data>
+  <data name="RegionSubtitle" xml:space="preserve"><value>Select an area and save it as a PNG</value></data>
+  <data name="ScreenScreenshot" xml:space="preserve"><value>Full-screen screenshot</value></data>
+  <data name="ScreenSubtitle" xml:space="preserve"><value>Capture the selected screen or the one under the pointer</value></data>
+  <data name="StartRecording" xml:space="preserve"><value>Start screen recording</value></data>
+  <data name="RecordingSubtitle" xml:space="preserve"><value>Record an area or screen as MP4</value></data>
+  <data name="LongScreenshot" xml:space="preserve"><value>Scrolling screenshot</value></data>
+  <data name="LongSubtitle" xml:space="preserve"><value>Combine long conversations into one image</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Audio off</value></data>
+  <data name="AudioOn" xml:space="preserve"><value>Audio on</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Capture area</value></data>
+  <data name="SelectArea" xml:space="preserve"><value>Select an area</value></data>
+  <data name="ScreenNumber" xml:space="preserve"><value>Screen {0}  ·  {1} × {2}</value></data>
+  <data name="Primary" xml:space="preserve"><value>  ·  Primary</value></data>
+  <data name="AllScreens" xml:space="preserve"><value>All screens</value></data>
+  <data name="FrameRate" xml:space="preserve"><value>Frame rate</value></data>
+  <data name="ShowCursor" xml:space="preserve"><value>Show pointer in recordings</value></data>
+  <data name="CopyPng" xml:space="preserve"><value>Automatically copy PNGs</value></data>
+  <data name="LongActive" xml:space="preserve"><value>SCROLLING CAPTURE ACTIVE</value></data>
+  <data name="AddSlice" xml:space="preserve"><value>Add capture</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="LongCancelled" xml:space="preserve"><value>Scrolling screenshot cancelled.</value></data>
+  <data name="RecentFile" xml:space="preserve"><value>LATEST FILE</value></data>
+  <data name="NoRecordings" xml:space="preserve"><value>No captures yet</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Open file</value></data>
+  <data name="CopyImage" xml:space="preserve"><value>Copy image</value></data>
+  <data name="ImageCopied" xml:space="preserve"><value>Image copied.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="ShowBlik" xml:space="preserve"><value>Show Blik</value></data>
+  <data name="ToggleRecording" xml:space="preserve"><value>Start / stop recording</value></data>
+  <data name="SaveLong" xml:space="preserve"><value>Save scrolling screenshot</value></data>
+  <data name="ExitBlik" xml:space="preserve"><value>Exit Blik</value></data>
+  <data name="ScreenshotSaved" xml:space="preserve"><value>Screenshot saved</value></data>
+  <data name="MinimumArea" xml:space="preserve"><value>Select an area at least 100 pixels tall.</value></data>
+  <data name="ScrollInstructions" xml:space="preserve"><value>Scroll sideways or down, one direction at a time. {0} adds · {1} saves.</value></data>
+  <data name="SliceAdded" xml:space="preserve"><value>Capture added  ·  {0} total</value></data>
+  <data name="ScrollStatus" xml:space="preserve"><value>{0} captures  ·  {1} × {2} px   |   {3} adds · {4} saves</value></data>
+  <data name="MissingSlices" xml:space="preserve"><value>Some areas are missing. Scroll back to the missing area and capture it.</value></data>
+  <data name="LongSaved" xml:space="preserve"><value>Scrolling screenshot saved</value></data>
+  <data name="ScrollDimensions" xml:space="preserve"><value>{0} captures  ·  {1} × {2} px</value></data>
+  <data name="StopBeforeUpdate" xml:space="preserve"><value>Finish the active capture before updating.</value></data>
+  <data name="CheckingUpdates" xml:space="preserve"><value>Checking GitHub for updates…</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>No newer release found  ·  Version {0}</value></data>
+  <data name="UpdateDeferred" xml:space="preserve"><value>You can install version {0} later.</value></data>
+  <data name="DownloadingUpdate" xml:space="preserve"><value>Downloading version {0}…</value></data>
+  <data name="DownloadingEncoder" xml:space="preserve"><value>Downloading FFmpeg from GitHub…</value></data>
+  <data name="EncoderReady" xml:space="preserve"><value>FFmpeg is ready for video recording.</value></data>
+  <data name="FindingAudio" xml:space="preserve"><value>Looking for audio devices…</value></data>
+  <data name="AudioOffAccessible" xml:space="preserve"><value>Audio off. Choose an audio input.</value></data>
+  <data name="AudioOnAccessible" xml:space="preserve"><value>Audio on: {0}. Choose an audio input.</value></data>
+  <data name="VideoSilent" xml:space="preserve"><value>Video will be recorded without audio.</value></data>
+  <data name="SelectedAudio" xml:space="preserve"><value>Selected audio input  ·  {0}</value></data>
+  <data name="FinalizingVideo" xml:space="preserve"><value>Finalizing the MP4…</value></data>
+  <data name="RecordingNotSaved" xml:space="preserve"><value>The recording could not be saved.</value></data>
+  <data name="SavedFile" xml:space="preserve"><value>Saved  ·  {0}</value></data>
+  <data name="RecordingFailed" xml:space="preserve"><value>Recording failed  ·  {0}</value></data>
+  <data name="StopRecording" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="RecordingSilent" xml:space="preserve"><value>Recording video without audio</value></data>
+  <data name="RecordingWithAudio" xml:space="preserve"><value>Recording video with audio</value></data>
+  <data name="RecordingStatus" xml:space="preserve"><value>Recording {0}  ·  Press {1} to stop, or use the Blik tray icon.</value></data>
+  <data name="SavedAndCopied" xml:space="preserve"><value>Saved and copied  ·  {0}</value></data>
+  <data name="ClipboardBusy" xml:space="preserve"><value>Image saved. The clipboard is busy.</value></data>
+  <data name="NoRecentAccessible" xml:space="preserve"><value>Latest file: no captures yet</value></data>
+  <data name="RecentAccessible" xml:space="preserve"><value>Latest file: {0}</value></data>
+  <data name="StopBeforeShortcuts" xml:space="preserve"><value>Finish the active capture before changing shortcuts.</value></data>
+  <data name="DuplicateShortcut" xml:space="preserve"><value>{0} is assigned to more than one action.</value></data>
+  <data name="ShortcutRegistration" xml:space="preserve"><value>Could not register {0}. Choose a different shortcut.</value></data>
+  <data name="ShortcutsSaveFailed" xml:space="preserve"><value>Could not save your shortcuts. Check access to Blik’s settings.</value></data>
+  <data name="ShortcutsSaved" xml:space="preserve"><value>Your shortcuts were saved.</value></data>
+  <data name="ShortcutsBusy" xml:space="preserve"><value>Some shortcuts are unavailable</value></data>
+  <data name="ShortcutsBusyHelp" xml:space="preserve"><value>Some shortcuts are in use. Use the buttons or the Blik tray icon.</value></data>
+  <data name="AddSliceAccessible" xml:space="preserve"><value>Add capture ({0})</value></data>
+  <data name="SaveAccessible" xml:space="preserve"><value>Save ({0})</value></data>
+  <data name="RegionHint" xml:space="preserve"><value>Drag to select an area   ·   Esc cancels</value></data>
+  <data name="UnchangedSlice" xml:space="preserve"><value>The capture has not changed. Scroll sideways or vertically, and try again.</value></data>
+  <data name="NoOverlap" xml:space="preserve"><value>No reliable overlap. Scroll in one direction at a time and keep part of the previous view visible.</value></data>
+  <data name="SizeLimit" xml:space="preserve"><value>The image has reached its size limit.</value></data>
+  <data name="NoAudioDevices" xml:space="preserve"><value>Windows did not find any audio inputs.</value></data>
+  <data name="AudioTitle" xml:space="preserve"><value>Recording audio</value></data>
+  <data name="AudioPrompt" xml:space="preserve"><value>Choose an audio input for screen recording.</value></data>
+  <data name="AudioInput" xml:space="preserve"><value>Audio input</value></data>
+  <data name="NoAudio" xml:space="preserve"><value>No audio</value></data>
+  <data name="Choose" xml:space="preserve"><value>Select</value></data>
+  <data name="AudioTimeout" xml:space="preserve"><value>Windows did not respond when Blik looked for audio inputs.</value></data>
+  <data name="StartLongShortcut" xml:space="preserve"><value>Start scrolling screenshot</value></data>
+  <data name="ToggleRecordingShortcut" xml:space="preserve"><value>Start / stop screen recording</value></data>
+  <data name="SpaceKey" xml:space="preserve"><value>Space</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="ShortcutPrompt" xml:space="preserve"><value>Select a field, then press your new shortcut using Ctrl or Alt.</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="SaveShortcuts" xml:space="preserve"><value>Save shortcuts</value></data>
+  <data name="CurrentShortcut" xml:space="preserve"><value>Current shortcut: {0}. Press a key combined with Ctrl or Alt.</value></data>
+  <data name="ShortcutHelp" xml:space="preserve"><value>Use Ctrl or Alt with a letter, number or function key.</value></data>
+  <data name="InvalidReleaseVersion" xml:space="preserve"><value>The release has an unrecognized version number.</value></data>
+  <data name="MissingUpdateAsset" xml:space="preserve"><value>The release does not have a verifiable Blik.exe.</value></data>
+  <data name="InstallFolderMissing" xml:space="preserve"><value>Blik could not find its installation folder.</value></data>
+  <data name="UpdateExeRequired" xml:space="preserve"><value>Open Blik.exe to install updates.</value></data>
+  <data name="UpdateLaunchFailed" xml:space="preserve"><value>The update could not be started.</value></data>
+  <data name="WrongDownloadSize" xml:space="preserve"><value>The download has the wrong size.</value></data>
+  <data name="FailedIntegrityCheck" xml:space="preserve"><value>The download failed the integrity check.</value></data>
+  <data name="UnknownExeLocation" xml:space="preserve"><value>The location of Blik.exe could not be verified.</value></data>
+  <data name="UpdatedBlikLaunchFailed" xml:space="preserve"><value>The new version of Blik could not be started.</value></data>
+  <data name="UpdateAlertTitle" xml:space="preserve"><value>Blik · Update</value></data>
+  <data name="CloseAndRetry" xml:space="preserve"><value>Close Blik and try updating again.</value></data>
+  <data name="UpdateBlik" xml:space="preserve"><value>Update Blik</value></data>
+  <data name="UpdatePrompt" xml:space="preserve"><value>Version {0} is ready. Download and restart Blik now?</value></data>
+  <data name="Later" xml:space="preserve"><value>Later</value></data>
+  <data name="UpdateAction" xml:space="preserve"><value>Update</value></data>
+  <data name="FfmpegStartFailed" xml:space="preserve"><value>FFmpeg could not be started.</value></data>
+  <data name="EncoderArchiveMissing" xml:space="preserve"><value>The FFmpeg archive is missing the expected files.</value></data>
+  <data name="EncoderInstallFailed" xml:space="preserve"><value>FFmpeg could not be installed.</value></data>
+  <data name="SetupVideo" xml:space="preserve"><value>Set up video recording</value></data>
+  <data name="DownloadFfmpegPrompt" xml:space="preserve"><value>Download FFmpeg from GyanD on GitHub (about 101 MiB)?</value></data>
+  <data name="DownloadFfmpeg" xml:space="preserve"><value>Download FFmpeg</value></data>
+  <data name="StartupExeRequired" xml:space="preserve"><value>Open Blik.exe to enable startup with Windows.</value></data>
+  <data name="ShorterExePath" xml:space="preserve"><value>Move Blik.exe to a folder with a shorter path.</value></data>
+  <data name="LaunchAtLogin" xml:space="preserve"><value>Start Blik when I sign in</value></data>
+  <data name="MinimizeToTray" xml:space="preserve"><value>Minimize Blik to the tray</value></data>
+  <data name="AppSettingsMenu" xml:space="preserve"><value>App settings…</value></data>
+  <data name="AppSettings" xml:space="preserve"><value>App settings</value></data>
+  <data name="AppSettingsInfo" xml:space="preserve"><value>Choose your language, startup and minimize preferences.</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Settings saved. Restart Blik to change language.</value></data>
+  <data name="DocumentsPath" xml:space="preserve"><value>Documents\Blik</value></data>
+  <data name="InitialSlice" xml:space="preserve"><value>1 capture  ·  0 px</value></data>
+  <data name="RecordingFile" xml:space="preserve"><value>Recording</value></data>
+  <data name="DialogFile" xml:space="preserve"><value>Conversation</value></data>
+</root>
