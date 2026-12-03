@@ -66,7 +66,7 @@ internal static class EncoderSetup
 internal sealed class EncoderSetupDialog : BlikDialog
 {
     public EncoderSetupDialog()
-        : base("Klargør videooptagelse", "Hent FFmpeg fra GyanD på GitHub? Downloaden fylder ca. 101 MiB.",
+        : base("Klargør videooptagelse", "Hent FFmpeg fra GyanD på GitHub (ca. 101 MiB)?",
             new Size(600, 148))
     {
         var cancel = AddButton("Senere", new Rectangle(277, 94, 135, 36), result: DialogResult.Cancel);
